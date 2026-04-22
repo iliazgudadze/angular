@@ -1,0 +1,5 @@
+<button (click)="selectCategory(null)">All</button>
+
+<button *ngFor="let c of categories" (click)="selectCategory(c.id)">
+    {{ c.name }}
+</button>

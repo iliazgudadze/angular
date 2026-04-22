@@ -1,0 +1,45 @@
+<div class="container">
+    <div class="filter-box">
+        <h3>Filter</h3>
+        <div class="filter-group">
+            <label>Spiciness</label>
+            <input type="range" min="0" max="5" [(ngModel)]="selectedSpice">
+            <p>{{ selectedSpice ?? 'All' }}</p>
+        </div>
+        <div class="filter-group">
+            <label>
+                <input type="checkbox" [(ngModel)]="onlyNuts">
+                Nuts
+            </label>
+            <label>
+                <input type="checkbox" [(ngModel)]="onlyvegeterian">
+                Vegetarian
+            </label>
+        </div>
+        <button class="btn reset" (click)="resetFilter()">RESET</button>
+        <button class="btn apply" (click)="applyFilter()">APPLY</button>
+    </div>
+    <div class="products">
+        @for (item of filteredProducts; track item.id) {
+         <div class="card">
+            <img [src]="item.image" />
+            <div class="card-body">
+                <h3>{{ item.name }}</h3>
+                <p class="spice">🌶 {{ item.spiciness }}</p>
+                <div class="tags">
+                    @if (item.nuts) {
+                    <span class="tag">🥜 Nuts</span>
+                    }
+                    @if (item.vegeterian) {
+                    <span class="tag">🥦 Veg</span>
+                    }
+                </div>
+                <div class="bottom">
+                    <h4>$ {{ item.price }}</h4>
+                    <button>Add</button>
+                </div>
+            </div>
+         </div>
+        }
+    </div>
+</div>
